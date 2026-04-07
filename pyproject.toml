@@ -1,0 +1,18 @@
+[project]
+name = "05-telolla"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "beautifulsoup4>=4.14.3",
+    "duckduckgo-search>=8.1.1",
+    "greenlet>=3.3.2",
+    "httpx>=0.28.1",
+    "ollama>=0.6.1",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.2",
+    "python-telegram-bot>=22.7",
+    "sqlalchemy>=2.0.49",
+]
