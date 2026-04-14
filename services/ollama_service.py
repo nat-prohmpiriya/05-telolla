@@ -12,11 +12,13 @@ class OllamaService:
         model: str,
         messages: list[dict],
         tools: list[dict] | None = None,
+        think: bool = True,
     ) -> dict:
         response = await self.client.chat(
             model=model,
             messages=messages,
             tools=tools or [],
+            think=think,
         )
         return response
 

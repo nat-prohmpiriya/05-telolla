@@ -7,6 +7,7 @@ from tools.web_search import WebSearchTool
 from tools.bash_tool import BashTool
 from tools.oil_price import OilPriceTool
 from tools.url_reader import URLReaderTool
+from tools.claude_tool import ClaudeTool
 
 
 class ToolRegistry:
@@ -21,6 +22,7 @@ class ToolRegistry:
         self.register(BashTool())
         self.register(OilPriceTool())
         self.register(URLReaderTool())
+        self.register(ClaudeTool())
 
     def register(self, tool: BaseTool):
         self._tools[tool.name] = tool

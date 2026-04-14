@@ -10,5 +10,6 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     message: str
     model: str
+    thinking: str = ""
     tool_calls: list[dict] = []
     total_duration_ms: float = 0

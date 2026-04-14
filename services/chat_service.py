@@ -23,6 +23,7 @@ You have access to the following tools — use them when needed:
 - **bash**: Run safe shell commands on the local machine (read-only: ls, df, docker ps, ollama list, etc.).
 - **oil_price**: Get current Thailand fuel prices (gasohol 91, 95, E20, E85, diesel). Use when user asks about oil/fuel prices in Thailand.
 - **read_url**: Read full text content from a webpage URL. Use AFTER web_search to get detailed information from a specific page.
+- **ask_claude**: Ask Claude AI (Anthropic) for expert consultation. Use when the question requires deep reasoning, complex coding, math, or when you are not confident in your answer.
 
 CRITICAL RULES:
 1. When the user asks about current information (prices, news, weather), ALWAYS use web_search first.
@@ -100,9 +101,13 @@ class ChatService:
             # get final response after tool execution
             response = await self.ollama.chat(request.model, messages)
 
-        # extract reply
-        reply = response.get("message", {}).get("content", "No response")
+        # extract reply and thinking
+        msg = response.get("message", {})
+        reply = msg.get("content", "No response")
+        thinking = msg.get("thinking", "") or ""
         total_duration = response.get("total_duration", 0) / 1_000_000  # ns to ms
+
+        logger.info(f"Thinking: {thinking[:100]}..." if thinking else "No thinking")
 
         # save assistant reply
         await self.conv_repo.add_message(
@@ -112,6 +117,7 @@ class ChatService:
         return ChatResponse(
             message=reply,
             model=request.model,
+            thinking=thinking,
             tool_calls=tool_calls_made,
             total_duration_ms=total_duration,
         )

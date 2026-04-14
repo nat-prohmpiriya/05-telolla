@@ -37,9 +37,22 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # build reply
     reply = response.message
+
+    footer = []
+    if response.thinking:
+        # show condensed thinking
+        think_preview = response.thinking[:300]
+        if len(response.thinking) > 300:
+            think_preview += "..."
+        footer.append(f"💭 Thinking:\n{think_preview}")
     if response.tool_calls:
         tool_names = [tc["name"] for tc in response.tool_calls]
-        reply += f"\n\n🔧 Tools used: {', '.join(tool_names)}"
+        footer.append(f"🔧 Tools: {', '.join(tool_names)}")
+    if response.total_duration_ms > 0:
+        footer.append(f"⏱ {response.total_duration_ms:.0f}ms")
+
+    if footer:
+        reply += "\n\n" + "\n".join(footer)
 
     # telegram message limit is 4096 chars
     if len(reply) > 4096:
